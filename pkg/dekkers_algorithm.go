@@ -5,6 +5,19 @@ import (
 	"sync"
 	"time"
 )
+// Dekker's Algorithm:
+//
+// Dekker's Algorithm is a mutual exclusion algorithm for 2 goroutines/processes.
+// It allows only one goroutine to enter the critical section at a time
+// without using sync.Mutex.
+
+// Important:
+// This algorithm is useful for understanding:
+// - race condition
+// - critical section
+// - mutual exclusion
+// - busy waiting
+// - fairness using turn
 
 var (
 	flag [2]bool

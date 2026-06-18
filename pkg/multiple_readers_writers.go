@@ -7,6 +7,43 @@ import (
 	"time"
 )
 
+// sync.Mutex:
+// Use Mutex when only one goroutine can access shared data at a time.
+// It does not separate read and write.
+// Both reading and writing use Lock().
+// This means even multiple readers must wait one by one.
+
+// Mutex rule:
+// Lock + Lock = not allowed together
+// Only one goroutine can enter the critical section.
+
+// sync.RWMutex:
+// Use RWMutex when you have many reads and few writes.
+// It separates read locks from write locks.
+
+// RLock():
+// Used for read-only operations.
+// Multiple goroutines can read at the same time using RLock().
+
+// Lock():
+// Used for write/update/delete operations.
+// Only one writer can write at a time.
+// While a writer has Lock(), all readers using RLock() must wait.
+
+// RWMutex rules:
+// RLock + RLock = allowed together
+// RLock + Lock  = not allowed together
+// Lock + Lock   = not allowed together
+
+// Important:
+// Different goroutines do not matter.
+// What matters is they are using the same Mutex/RWMutex
+// to protect the same shared resource.
+
+// Simple idea:
+// Mutex  = one goroutine at a time for everything.
+// RWMutex = many readers together OR one writer alone.
+
 type Store struct {
 	data map[int]string
 	mu   sync.RWMutex

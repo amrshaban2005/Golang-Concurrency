@@ -5,6 +5,34 @@ import (
 	"sync"
 	"time"
 )
+// sync.Cond:
+//
+// sync.Cond is used when goroutines need to wait
+// until a shared condition becomes true.
+
+// It works with a mutex.
+// cond := sync.NewCond(&mu)
+
+// Wait():
+// Wait releases the mutex and puts the goroutine to sleep.
+// When it wakes up, it locks the mutex again.
+
+// Signal():
+// Wakes one waiting goroutine.
+
+// Broadcast():
+// Wakes all waiting goroutines.
+
+// Important:
+// Always check the condition in a for loop.
+// for !ready {
+// 	cond.Wait()
+// }
+
+// Use sync.Cond when:
+// goroutines are waiting for a state change,
+// not just protecting shared data.
+
 
 const Capacity = 3
 

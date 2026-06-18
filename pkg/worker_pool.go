@@ -5,6 +5,22 @@ import (
 	"sync"
 	"time"
 )
+// Without worker pool:
+// One goroutine per job.
+// 1000 jobs = 1000 goroutines.
+
+// With worker pool:
+// Fixed number of goroutines.
+// Example: 3 workers process all jobs.
+
+// jobs channel:
+// Used as a shared queue.
+// All workers read from the same channel.
+// Each job is received by only one worker.
+
+// Benefit:
+// Controls concurrency.
+// Prevents creating unlimited goroutines.
 
 type WorkerPool struct {
 	numberOfJob    int

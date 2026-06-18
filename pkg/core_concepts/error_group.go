@@ -11,6 +11,9 @@ import (
 // Run N goroutines 
 // Cancel all if one fails
 
+// errgroup.Group is like sync.WaitGroup, but with error handling.
+// returns only the first non-nil error 
+
 func ErrorGroup() {
 
 	var g errgroup.Group

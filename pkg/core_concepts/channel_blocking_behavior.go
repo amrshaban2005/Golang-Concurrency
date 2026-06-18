@@ -6,6 +6,19 @@ import (
 	"time"
 )
 
+// Unbuffered channel:
+// The sender blocks until there is a receiver.
+// The receiver blocks until there is a sender.
+
+// Buffered channel:
+// The sender can send without a receiver only if the buffer has free space.
+// The receiver can receive without a sender only if the buffer already has data.
+
+// If the sender sends more values than the buffer capacity,
+// it blocks until space becomes available.
+// If no goroutine receives from the channel, this can cause a deadlock.
+//A buffered channel receiver cannot receive if there is no sender and the buffer is empty.
+
 func ChannelBlockingBehavior() {
 
 	// This creates a slice of nil channels. We need to initialize each channel before using it.
